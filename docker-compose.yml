@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${DB_PORT}:5432" # ホスト側のポートだけ変数化
+
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend:/app
+    ports:
+      - "${BACKEND_PORT}:8000"
+    environment:
+      # コンテナ間通信なのでポートは 5432 のままでOK
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db/x_clone
+    depends_on:
+      - db
+    restart: always
+
+  frontend:
+    build: ./frontend/app
+    volumes:
+      - ./frontend/app:/app
+      - /app/node_modules
+    ports:
+      - "${FRONTEND_PORT}:5173"

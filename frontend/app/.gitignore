@@ -1,0 +1,32 @@
+# --- Environments ---
+.env
+.env.local
+.env.*.local
+
+# --- Docker ---
+# コンテナ内で生成されたデータなど（必要に応じて）
+docker/db_data/
+
+# --- Python (Backend) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+build/
+dist/
+
+# --- Node.js (Frontend) ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
